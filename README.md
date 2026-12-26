@@ -1,68 +1,71 @@
 # IDgen_Su
 
-[![](https://aviutl2-catalog-badge.sevenc7c.workers.dev/api/badge/Suzuke.IDgen_Su)](https://github.com/Neosku/aviutl2-catalog)
+[![AviUtl2 Catalog](https://a2cw.sevenc7c.com/badge/v/Suzuke.IDgen_Su)](https://a2cw.sevenc7c.com/package/Suzuke.IDgen_Su)
 
-8種類のユニークIDを生成するAviUtl2用カスタムオブジェクトです。
+UUIDv4 や NanoID など 8 種類のユニーク ID をテキスト表示できる AviUtl2 用カスタムオブジェクトです。
 
-スクリプトの一部はAIによって作成されています。問題や改善については私の責任感に従い誠実な対応をするつもりですが、私の能力を超えて対応不能なケースが生じうることをご理解ください。
+## AI利用について
 
-## ◆ 導入方法
+本ソフトウェアの一部または全部はAIによって作成されています。問題や改善については私の責任感に従い誠実な対応をするつもりですが、私の能力を超えて対応不能なケースが生じうることをご理解ください。
 
-### AviUtl2 カタログからインストール（推奨）
-[AviUtl2 カタログ](https://github.com/Neosku/aviutl2-catalog) から `IDgen_Su` を検索してインストールしてください。
+## 動作環境
 
-### 手動インストール
-[Releases](https://github.com/Suzukeh/IDgen_Su/releases) から `Suzuke.IDgen_Su.au2pkg.zip` をダウンロードし、AviUtl2 のプレビュー画面にドラッグ&ドロップしてください。
+- AviUtl2（`.obj2` 対応版）
+- 追加のランタイムや外部ツールは不要
 
-または `@IDgen_Su.obj2` と `IDgen_Su.lua` を `Script/Suzuke.IDgen_Su/` に手動配置してください。
+## インストール
 
-## ◆ 使い方
-カスタムオブジェクト `IDgen_Su` を追加すると、指定した種別のユニークIDがテキストで表示されます。
+### AviUtl2 カタログから（おすすめ）
 
-`ｼｰﾄﾞ` の値を変えることで異なるIDを生成できます。`毎ﾌﾚｰﾑ更新` と `ｵﾌﾞｼﾞｪｸﾄ毎に変化` で生成の挙動を調整できます。
+AviUtl2 カタログで `IDgen_Su` を検索してインストールしてください。更新もカタログから行えます。
 
-## ◆ 設定項目
+### 手動で入れる場合
 
-### ◆ ID種別
-生成するIDの種類を選択します。
+1. [Releases](https://github.com/Suzukeh/IDgen_Su/releases) から `Suzuke.IDgen_Su.au2pkg.zip` をダウンロードし、AviUtl2 のプレビュー画面へドラッグ&ドロップします。
+2. ファイルを手動配置する場合は、`@IDgen_Su.obj2` と `IDgen_Su.lua` の 2 ファイルを `data/Script/Suzuke.IDgen_Su/` へコピーしてください。
+
+### アンインストール
+
+AviUtl2 カタログからアンインストールするか、配置した `data/Script/Suzuke.IDgen_Su/` フォルダを削除してください。
+
+## 使い方
+
+1. タイムラインにカスタムオブジェクト `UUID`（`UUID@IDgen_Su`）を追加します。
+2. **ID種別** で生成する ID の形式を選びます。
+3. 別の ID を出したいときは **ｼｰﾄﾞ** を変えるか、**毎ﾌﾚｰﾑ更新** / **ｵﾌﾞｼﾞｪｸﾄ毎に変化** をオンにします。
+
+## 対応 ID 一覧
 
 | 種別 | 文字数 | 見た目 | 特徴 |
-|------|--------|--------|------|
-| UUIDv4 | 36文字 | `xxxxxxxx-xxxx-4xxx-rxxx-xxxxxxxxxxxx` | 16進数+ハイフン、完全ランダム |
-| NanoID | 21文字 | `V1StGXR8_Z5jdHi6B-myT` | URL-safe短縮ID、コンパクト |
+| --- | --- | --- | --- |
+| UUIDv4 | 36文字 | `xxxxxxxx-xxxx-4xxx-rxxx-xxxxxxxxxxxx` | 16進数 + ハイフン、完全ランダム |
+| NanoID | 21文字 | `V1StGXR8_Z5jdHi6B-myT` | URL-safe 短縮 ID、コンパクト |
 | ULID | 26文字 | `01AN4Z07BY79KA1307SR9X4MV3` | タイムスタンプ内蔵、時系列ソート可能 |
-| CUID | 25文字 | `ch72gsb320000udocl363eofy` | カウンター+指紋付き、衝突耐性 |
-| UUIDv7 | 36文字 | `xxxxxxxx-xxxx-7xxx-rxxx-xxxxxxxxxxxx` | UUID形式で時系列ソート可能 |
-| ShortID | 11文字 | `V1StGXR8_Z5` | YouTube動画ID風、最短 |
-| KSUID | 27文字 | `0o5Fs0EELR0fUjHjbCnEtdUwQe3` | base62、160bit高エントロピー |
-| Snowflake | ~16桁 | `5702808568918016` | 数字のみ、Twitter発の超コンパクト形式 |
+| CUID | 25文字 | `ch72gsb320000udocl363eofy` | カウンター + 指紋付き、衝突耐性 |
+| UUIDv7 | 36文字 | `xxxxxxxx-xxxx-7xxx-rxxx-xxxxxxxxxxxx` | UUID 形式で時系列ソート可能 |
+| ShortID | 11文字 | `V1StGXR8_Z5` | YouTube 動画 ID 風、最短 |
+| KSUID | 27文字 | `0o5Fs0EELR0fUjHjbCnEtdUwQe3` | base62、160bit 高エントロピー |
+| Snowflake | 約16桁 | `5702808568918016` | 数字のみのコンパクト形式 |
 
-### ◆ シード
-0〜100000の整数値。乱数の種です。
+## パラメータ
 
-### ◆ 毎フレーム更新
-OFF（デフォルト）の場合、シード値やID種別を変更しない限り同じIDを表示し続けます。
-ONの場合、フレームが進むごとに異なるIDが生成されます。
+| 項目 | 範囲・選択肢 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| ID種別 | 上記 8 種 | UUIDv4 | 生成する ID の形式 |
+| ｼｰﾄﾞ | 0 〜 100000 | 0 | 乱数の種。値を変えると別の ID になります |
+| 毎ﾌﾚｰﾑ更新 | ON / OFF | OFF | ON にするとフレームごとに異なる ID を生成します |
+| ｵﾌﾞｼﾞｪｸﾄ毎に変化 | ON / OFF | OFF | ON にすると複数配置したときオブジェクトごとに別の ID になります |
+| ﾌｫﾝﾄ | フォント選択 | MS UI Gothic | 表示テキストのフォント |
+| 文字ｻｲｽﾞ | 10 〜 200 | 30 | 表示テキストのサイズ |
+| 文字色 | カラー選択 | 白（`0xffffff`） | 表示テキストの色 |
+| 文字揃え | 9 方向 | 中央[中] | テキストの揃え位置 |
 
-### ◆ オブジェクト毎に変化
-OFF（デフォルト）の場合、同じスクリプトを複数配置しても同じシード値ならすべて同じIDを表示します。
-ONの場合、配置ごとに異なるIDが生成されます。
+## 注意点
 
-### ◆ フォント
-表示テキストのフォントです。
+- **タイムスタンプ**: ULID / CUID / UUIDv7 / KSUID / Snowflake は本来 Unix 時間を使いますが、オブジェクトの再生時間を代用しています。外部ツールの時刻情報とは互換性がありません。
+- **Snowflake**: 本来 64bit ですが、Lua の整数精度の制約により 52bit に短縮しています。
+- **CUID のカウンター**: フレームを跨いで内部カウンターが増加します。`ｼｰﾄﾞ` や `ｵﾌﾞｼﾞｪｸﾄ毎に変化` を変更するとリセットされます。
 
-### ◆ 文字サイズ
-表示テキストのサイズです。
+## ライセンス
 
-### ◆ 文字色
-表示テキストの色です。
-
-### ◆ 文字揃え
-テキストの揃え位置です。
-
-## ◆ 技術メモ
-
-### ◆ 注意事項
-- **タイムスタンプ**: ULID、CUID、UUIDv7、KSUID、Snowflake は本来Unix時間を使いますが、AviUtl2の制約によりオブジェクトの再生時間を代用しています。他ツールとの互換性はありません。
-- **Snowflake**: 本来64bitですが、Luaの倍精度浮動小数点の制約（53bit整数精度）により52bitに短縮されています。実用上の衝突耐性には問題ありません。
-- **CUIDのカウンター**: フレームを跨いで内部カウンターが増加します。シード値またはオブジェクト毎に変化の設定が変更されるとリセットされます。
+MIT License（Copyright (c) 2026 Suzuke）
